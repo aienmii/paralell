@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Parallel — model workspace</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a href="/" class="brand" aria-label="Parallel home"><span class="brand-mark" aria-hidden="true">Ⅲ</span>parallel<span class="brand-period">.</span></a>
+    <button class="new-chat" id="new-chat"><span>＋</span> New comparison <kbd>⌘ K</kbd></button>
+    <div class="sidebar-label">YOUR WORKSPACE</div>
+    <div class="history" id="history" aria-label="Saved comparisons"></div>
+    <div class="sidebar-bottom">
+      <button id="settings-button" class="plain settings-button"><span aria-hidden="true">⚙</span> Settings <span class="shortcut">↗</span></button>
+      <div class="local-note"><span class="status-dot"></span> Runs on your computer</div>
+      <div class="version">PARALLEL / 01</div>
+    </div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div class="breadcrumbs"><button id="menu-button" class="icon-button mobile-menu" aria-label="Toggle sidebar">☰</button><span>Workspace</span><span class="slash">/</span><strong id="conversation-title">New comparison</strong></div>
+      <button class="plain export-button" id="export-button" title="Download this comparison as JSON"><span aria-hidden="true">↓</span> Export</button>
+    </header>
+    <section class="workspace-heading">
+      <div><div class="eyebrow">MODEL WORKSPACE</div><h1>One prompt.<br class="mobile-break"> More perspectives.</h1><p>Compare responses side by side, with a separate chat for each model.</p></div>
+      <div class="workspace-number" aria-hidden="true">01—03</div>
+    </section>
+    <div class="toolbar">
+      <div class="model-picker-wrap">
+        <button id="model-picker-button" class="model-picker-button" aria-haspopup="true" aria-expanded="false"><span class="model-picker-icon" aria-hidden="true">☷</span> Models <span id="model-count" class="count">0 / 3</span><span aria-hidden="true">⌄</span></button>
+        <div id="model-picker" class="model-picker" hidden>
+          <div class="picker-title">Choose up to 3 models <button id="refresh-models" class="icon-button" aria-label="Refresh models">↻</button></div>
+          <input id="model-search" type="search" placeholder="Find a model…" aria-label="Find a model" autocomplete="off">
+          <div id="model-options" class="model-options"></div>
+          <p class="picker-note">Each model keeps its own conversation. Newly added models start with your next prompt.</p>
+        </div>
+      </div>
+      <div class="provider-badge" id="provider-badge"><span class="status-dot"></span><span id="provider-label">Ollama · local</span></div>
+      <label class="sync-label"><input type="checkbox" id="sync-scroll"> Sync scroll</label>
+    </div>
+    <div id="connection-notice" class="connection-notice" role="status" hidden></div>
+    <div id="demo-notice" class="demo-notice" hidden>DEMO MODE <span>Replies are simulated. Switch providers in Settings to use real models.</span></div>
+    <section id="panels" class="panels count-0" aria-label="Model conversations"></section>
+    <footer class="composer-area">
+      <div class="composer" id="composer-box">
+        <textarea id="prompt" aria-label="Shared prompt" placeholder="Ask all your models a question…" rows="2" maxlength="32000"></textarea>
+        <div class="composer-bottom"><span id="composer-hint"><span class="broadcast-icon" aria-hidden="true">↗</span> One prompt, sent to every selected model</span><button id="send-button" class="send-button" disabled>Send to models <span aria-hidden="true">↑</span></button></div>
+      </div>
+      <div class="composer-caption"><span><kbd>Enter</kbd> to send · <kbd>Shift + Enter</kbd> for a new line</span><span id="privacy-note">Conversations saved in this browser</span></div>
+    </footer>
+  </main>
+  <dialog id="settings-dialog">
+    <form id="settings-form">
+      <div class="dialog-heading"><div><div class="eyebrow">WORKSPACE PREFERENCES</div><h2>Settings</h2></div><button type="button" id="close-settings" class="icon-button" aria-label="Close settings">×</button></div>
+      <label for="provider">Model provider</label>
+      <select id="provider"><option value="ollama">Ollama — local models</option><option value="groq">Groq — cloud models</option></select>
+      <p class="field-note" id="provider-help">Ollama runs models on your computer. Start it and install at least one model.</p>
+      <label for="system-prompt">System instructions</label><textarea id="system-prompt" rows="4" maxlength="8000" placeholder="You are a helpful assistant."></textarea>
+      <p class="field-note">Sent with every request, separately to each model.</p>
+      <label for="temperature">Temperature <output id="temperature-value">0.7</output></label><input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+      <p class="field-note">Lower values usually give more focused responses.</p>
+      <div class="settings-storage"><span>Chat history stays in this browser.</span><button type="button" id="clear-history" class="text-button">Delete all chats</button></div>
+      <p class="field-note">Changing provider starts a new comparison. Instructions and temperature apply to future responses.</p>
+      <button type="submit" class="primary-button">Save settings</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>
