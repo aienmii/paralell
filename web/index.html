@@ -7,6 +7,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
+  <script src="/evaluate.js" defer></script>
 </head>
 <body>
   <aside class="sidebar" id="sidebar">
@@ -23,13 +24,14 @@
   <main>
     <header class="topbar">
       <div class="breadcrumbs"><button id="menu-button" class="icon-button mobile-menu" aria-label="Toggle sidebar">☰</button><span>Workspace</span><span class="slash">/</span><strong id="conversation-title">New comparison</strong></div>
+      <nav class="view-tabs" aria-label="Views"><button id="tab-compare" class="view-tab active" aria-pressed="true">Compare</button><button id="tab-evaluate" class="view-tab" aria-pressed="false">Evaluate</button></nav>
       <button class="plain export-button" id="export-button" title="Download this comparison as JSON"><span aria-hidden="true">↓</span> Export</button>
     </header>
-    <section class="workspace-heading">
+    <section class="workspace-heading" data-view="compare">
       <div><div class="eyebrow">MODEL WORKSPACE</div><h1>One prompt.<br class="mobile-break"> More perspectives.</h1><p>Compare responses side by side, with a separate chat for each model.</p></div>
       <div class="workspace-number" aria-hidden="true">01—03</div>
     </section>
-    <div class="toolbar">
+    <div class="toolbar" data-view="compare">
       <div class="model-picker-wrap">
         <button id="model-picker-button" class="model-picker-button" aria-haspopup="true" aria-expanded="false"><span class="model-picker-icon" aria-hidden="true">☷</span> Models <span id="model-count" class="count">0 / 3</span><span aria-hidden="true">⌄</span></button>
         <div id="model-picker" class="model-picker" hidden>
@@ -42,10 +44,24 @@
       <div class="provider-badge" id="provider-badge"><span class="status-dot"></span><span id="provider-label">Ollama · local</span></div>
       <label class="sync-label"><input type="checkbox" id="sync-scroll"> Sync scroll</label>
     </div>
-    <div id="connection-notice" class="connection-notice" role="status" hidden></div>
+    <div id="connection-notice" data-keep="1" class="connection-notice" role="status" hidden></div>
     <div id="demo-notice" class="demo-notice" hidden>DEMO MODE <span>Replies are simulated. Switch providers in Settings to use real models.</span></div>
-    <section id="panels" class="panels count-0" aria-label="Model conversations"></section>
-    <footer class="composer-area">
+    <section id="panels" data-view="compare" class="panels count-0" aria-label="Model conversations"></section>
+    <section id="evaluate-view" class="evaluate" hidden>
+      <div class="eval-intro"><div class="eyebrow">MODEL EVALUATION</div><h1>Which model suits which task?</h1><p>Run one test suite on the selected models, then compare accuracy, hallucination rate and speed. Scoring uses answer keys kept on the server; every verdict can be reviewed by hand.</p></div>
+      <div class="eval-controls">
+        <label>Test suite<select id="eval-suite"></select></label>
+        <label>Reasoning<select id="eval-think"><option value="">Model default</option><option value="off">Off (lowest)</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label>
+        <label>Repeats<input id="eval-repeats" type="number" min="1" max="5" value="1"></label>
+        <label>Temperature<input id="eval-temp" type="number" min="0" max="2" step="0.1" value="0"></label>
+        <label>Token limit<input id="eval-limit" type="number" min="64" max="32768" value="2048"></label>
+        <label>Run models<select id="eval-mode"><option value="parallel">at the same time</option><option value="sequential">one after another</option></select></label>
+      </div>
+      <div class="eval-actions"><span id="eval-models" class="eval-models"></span><label class="text-button file-button">Open results file<input id="eval-import" type="file" accept="application/json" hidden></label><button id="eval-start" class="primary-button">Run evaluation</button></div>
+      <div id="eval-progress" class="eval-progress" hidden></div>
+      <div id="eval-report" class="eval-report"></div>
+    </section>
+    <footer class="composer-area" data-view="compare">
       <div class="composer" id="composer-box">
         <textarea id="prompt" aria-label="Shared prompt" placeholder="Ask all your models a question…" rows="2" maxlength="32000"></textarea>
         <div class="composer-bottom"><span id="composer-hint"><span class="broadcast-icon" aria-hidden="true">↗</span> One prompt, sent to every selected model</span><button id="send-button" class="send-button" disabled>Send to models <span aria-hidden="true">↑</span></button></div>
@@ -63,6 +79,9 @@
       <p class="field-note">Sent with every request, separately to each model.</p>
       <label for="temperature">Temperature <output id="temperature-value">0.7</output></label><input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
       <p class="field-note">Lower values usually give more focused responses.</p>
+      <label for="think">Reasoning</label>
+      <select id="think"><option value="">Model default</option><option value="off">Off (lowest the model allows)</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select>
+      <p class="field-note">For reasoning models (for example gpt-oss or Qwen). Sent to Ollama as the <code>think</code> option; reasoning text is shown separately from the answer.</p>
       <div class="settings-storage"><span>Chat history stays in this browser.</span><button type="button" id="clear-history" class="text-button">Delete all chats</button></div>
       <p class="field-note">Changing provider starts a new comparison. Instructions and temperature apply to future responses.</p>
       <button type="submit" class="primary-button">Save settings</button>

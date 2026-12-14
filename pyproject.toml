@@ -1,0 +1,29 @@
+[project]
+name = "parallel-chat"
+version = "2.0.0"
+description = "Local workspace for comparing up to three language models side by side, with a built-in evaluation of accuracy and hallucination."
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = []            # standard library only, by design
+
+[project.optional-dependencies]
+dev = ["ruff", "playwright"]  # lint and the optional browser test
+
+[project.scripts]
+parallel = "server:main"
+parallel-bench = "bench:main"
+
+[tool.setuptools]
+py-modules = ["server", "evaluation", "bench"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "UP", "S"]
+ignore = ["E501", "S101", "S311", "UP006", "UP007", "UP035", "UP045"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S", "B", "E701", "E702", "F841"]
+"tools/*" = ["S"]

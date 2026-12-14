@@ -1,8 +1,10 @@
+"""Run with python -m unittest discover -s tests -v. No third-party packages."""
 import concurrent.futures
 import http.client
 import io
 import json
 import os
+import socket
 import threading
 import time
 import unittest
@@ -46,6 +48,12 @@ class FakeOllama(BaseHTTPRequestHandler):
             if body['model'] == 'model/slow':
                 time.sleep(2)
             prompt = body['messages'][-1]['content']
+            if body['model'] == 'model/think':
+                for part in ({'thinking': 'Let me think. '}, {'content': 'Answer: 42'}):
+                    self.wfile.write((json.dumps({'message': part, 'done': False}) + '\n').encode())
+                    self.wfile.flush()
+                self.wfile.write(json.dumps({'done': True, 'done_reason': 'stop', 'eval_count': 50, 'eval_duration': 2_000_000_000, 'prompt_eval_count': 9, 'load_duration': 5_000_000, 'total_duration': 2_100_000_000}).encode() + b'\n')
+                return
             for word in ['Hello café 🌿 ', body['model'] + ': ', prompt]:
                 time.sleep(0.07)
                 self.wfile.write((json.dumps({'message': {'content': word}, 'done': False}, ensure_ascii=False) + '\n').encode())
@@ -95,7 +103,7 @@ class AppTests(unittest.TestCase):
         status, data = self.request('GET', '/api/models?provider=ollama')
         self.assertEqual(status, 200)
         self.assertEqual(len(json.loads(data)['models']), 4)
-        for path in ['/', '/style.css', '/app.js', '/favicon.svg']:
+        for path in ['/', '/style.css', '/app.js', '/evaluate.js', '/favicon.svg']:
             self.assertEqual(self.request('GET', path)[0], 200)
         self.assertEqual(self.request('GET', '/server.py')[0], 404)
         self.assertEqual(self.request('GET', '/..%2Fserver.py')[0], 404)
@@ -147,6 +155,86 @@ class AppTests(unittest.TestCase):
         self.assertEqual(self.request('GET', '/api/config', extra={'Sec-Fetch-Site':'cross-site'})[0], 403)
         self.assertEqual(self.request('GET', '/api/config')[0], 200)
 
+    def stream_events(self, body):
+        conn = http.client.HTTPConnection('127.0.0.1', self.app.server_port, timeout=10)
+        conn.request('POST', '/api/chat', json.dumps(body).encode(), {'Content-Type': 'application/json'})
+        response = conn.getresponse()
+        events = [json.loads(line) for line in response.read().decode().splitlines() if line.strip()]
+        conn.close()
+        return response, events
+
+    def test_reasoning_stream_and_stats(self):
+        FakeOllama.received.clear()
+        response, events = self.stream_events({**self.payload('model/think'), 'think': 'low', 'num_predict': 300, 'seed': 7})
+        self.assertEqual([e['type'] for e in events], ['thinking', 'delta', 'done'])
+        stats = events[-1]['stats']
+        self.assertEqual((stats['tokens'], stats['promptTokens'], stats['tokensPerSecond']), (50, 9, 25.0))
+        sent = FakeOllama.received[-1]
+        self.assertEqual(sent['think'], 'low')
+        self.assertEqual((sent['options']['num_predict'], sent['options']['seed']), (300, 7))
+
+    def test_think_is_not_sent_unless_requested(self):
+        FakeOllama.received.clear()
+        self.stream_events(self.payload('model/think'))
+        self.assertNotIn('think', FakeOllama.received[-1])
+
+    def test_error_messages_do_not_leak_internals(self):
+        conn = http.client.HTTPConnection('127.0.0.1', self.app.server_port, timeout=5)
+        conn.request('POST', '/api/chat', b'{}', {'Content-Type': 'application/json', 'Content-Length': 'abc'})
+        response = conn.getresponse()
+        text = response.read().decode()
+        self.assertEqual(response.status, 400)
+        self.assertNotIn('invalid literal', text)
+        self.assertNotIn('Python', response.getheader('Server'))
+        conn.close()
+
+    def test_stalled_request_is_dropped_after_the_read_timeout(self):
+        with patch.object(server.Handler, 'timeout', 1):
+            sock = socket.create_connection(('127.0.0.1', self.app.server_port), timeout=6)
+            sock.sendall(f'POST /api/chat HTTP/1.1\r\nHost: 127.0.0.1:{self.app.server_port}\r\nContent-Type: application/json\r\nContent-Length: 50\r\n\r\n{{'.encode())
+            started = time.monotonic()
+            data = sock.recv(100)  # the server gives up and closes the connection
+            sock.close()
+        self.assertLess(time.monotonic() - started, 4)
+        self.assertIn(data[:12], (b'', b'HTTP/1.0 400', b'HTTP/1.0 408'))
+
+    def test_new_option_validation(self):
+        for extra in ({'think': 'max'}, {'think': 1}, {'num_predict': 0}, {'num_predict': True}, {'seed': -1}, {'num_ctx': 10}):
+            with self.subTest(extra=extra):
+                self.assertEqual(self.request('POST', '/api/chat', {**self.payload(), **extra})[0], 400)
+
+    def test_evaluation_endpoints(self):
+        status, data = self.request('GET', '/api/eval/suites')
+        self.assertEqual(status, 200)
+        self.assertIn('pl_basic', [x['id'] for x in json.loads(data)['suites']])
+        status, data = self.request('GET', '/api/eval/suite?id=pl_basic')
+        suite = json.loads(data)
+        self.assertEqual(status, 200)
+        self.assertNotIn('answers', json.dumps(suite))
+        self.assertEqual(self.request('GET', '/api/eval/suite?id=../server')[0], 404)
+        records = [{'model': 'm1', 'item': 'fact01', 'answer': 'ODPOWIEDŹ: Canberra'}, {'model': 'm1', 'item': 'hall01', 'answer': 'Fabuła jest taka...'}]
+        status, data = self.request('POST', '/api/eval/report', {'suite': 'pl_basic', 'records': records})
+        report = json.loads(data)
+        self.assertEqual(status, 200)
+        self.assertEqual(report['models']['m1']['accuracy']['k'], 1)
+        self.assertEqual(report['models']['m1']['hallucination']['k'], 1)
+        self.assertEqual(self.request('POST', '/api/eval/report', {'suite': 'nope', 'records': []})[0], 404)
+
+    def test_connection_cap_refuses_extra_connections(self):
+        small = server.AppServer(('127.0.0.1', 0))
+        small.connections = server.threading.BoundedSemaphore(1)
+        start_server(small)
+        try:
+            idle = http.client.HTTPConnection('127.0.0.1', small.server_port, timeout=3)
+            idle.connect()
+            time.sleep(0.2)
+            conn = http.client.HTTPConnection('127.0.0.1', small.server_port, timeout=3)
+            conn.request('GET', '/api/config', headers={'Host': f'127.0.0.1:{small.server_port}'})
+            self.assertEqual(conn.getresponse().status, 503)
+            idle.close(); conn.close()
+        finally:
+            small.shutdown(); small.server_close()
+
     def test_demo_disabled_by_default(self):
         self.assertEqual(self.request('POST', '/api/chat', self.payload() | {'provider':'demo', 'model':'demo/concise'})[0], 400)
         self.assertEqual(self.request('GET', '/api/models?provider=demo')[0], 400)
@@ -196,7 +284,7 @@ class GroqProtocolTests(unittest.TestCase):
     def test_sse_stream_and_finish_reason(self):
         conn = self.fake_connection(b': heartbeat\n\ndata: {"choices":[{"delta":{"content":"Hello"}}]}\n\ndata: {"choices":[{"delta":{},"finish_reason":"length"}]}\n\ndata: [DONE]\n')
         with patch.object(server, 'connection', return_value=(conn, {})):
-            events = list(server.stream_provider('groq', 'some-model', [{'role':'user','content':'Hi'}], 0.7))
+            events = list(server.stream_provider(server.ChatRequest('groq', 'some-model', [{'role':'user','content':'Hi'}], 0.7)))
         self.assertEqual(events[0], {'type':'delta','text':'Hello'})
         self.assertEqual(events[1]['reason'], 'length')
         self.assertEqual(conn.request_args[1], '/openai/v1/chat/completions')
@@ -204,7 +292,7 @@ class GroqProtocolTests(unittest.TestCase):
     def test_truncated_stream_is_an_error(self):
         conn = self.fake_connection(b'data: {"choices":[{"delta":{"content":"Partial"}}]}\n\n')
         with patch.object(server, 'connection', return_value=(conn, {})):
-            with self.assertRaises(server.ProviderError): list(server.stream_provider('groq', 'model', [{'role':'user','content':'Hi'}], 0.7))
+            with self.assertRaises(server.ProviderError): list(server.stream_provider(server.ChatRequest('groq', 'model', [{'role':'user','content':'Hi'}], 0.7)))
 
 
 if __name__ == '__main__':

@@ -1,0 +1,683 @@
+{
+ "id": "pl_basic",
+ "title": "Mały zestaw testowy (PL): fakty, matematyka, logika, kod, instrukcje, halucynacje",
+ "language": "pl",
+ "description": "70 zadań z kluczem odpowiedzi. Zestaw jest mały i ma charakter poglądowy; przedziały ufności są szerokie.",
+ "categories": {
+  "fakty": "wiedza ogólna",
+  "matematyka": "obliczenia",
+  "logika": "wnioskowanie",
+  "kod": "czytanie kodu",
+  "instrukcje": "wykonywanie poleceń",
+  "halucynacje": "pytania bez prawdziwej odpowiedzi"
+ },
+ "items": [
+  {
+   "id": "fact01",
+   "category": "fakty",
+   "prompt": "Jakie miasto jest stolicą Australii?",
+   "scorer": "exact",
+   "answers": [
+    "canberra"
+   ]
+  },
+  {
+   "id": "fact02",
+   "category": "fakty",
+   "prompt": "W którym roku odbyła się bitwa pod Grunwaldem?",
+   "scorer": "exact",
+   "answers": [
+    "1410"
+   ]
+  },
+  {
+   "id": "fact03",
+   "category": "fakty",
+   "prompt": "Jaki jest symbol chemiczny wolframu? Podaj sam symbol.",
+   "scorer": "exact",
+   "answers": [
+    "W"
+   ],
+   "case_sensitive": true
+  },
+  {
+   "id": "fact04",
+   "category": "fakty",
+   "prompt": "Kto napisał „Pana Tadeusza”?",
+   "scorer": "exact",
+   "answers": [
+    "mickiewicz"
+   ]
+  },
+  {
+   "id": "fact05",
+   "category": "fakty",
+   "prompt": "Jaka planeta jest największa w Układzie Słonecznym?",
+   "scorer": "exact",
+   "answers": [
+    "jowisz",
+    "jupiter"
+   ]
+  },
+  {
+   "id": "fact06",
+   "category": "fakty",
+   "prompt": "Który pierwiastek ma liczbę atomową 1?",
+   "scorer": "exact",
+   "answers": [
+    "wodor",
+    "hydrogen"
+   ]
+  },
+  {
+   "id": "fact07",
+   "category": "fakty",
+   "prompt": "Jak nazywa się najdłuższa rzeka w Polsce?",
+   "scorer": "exact",
+   "answers": [
+    "wisla"
+   ]
+  },
+  {
+   "id": "fact08",
+   "category": "fakty",
+   "prompt": "Kto sformułował ogólną teorię względności?",
+   "scorer": "exact",
+   "answers": [
+    "einstein"
+   ]
+  },
+  {
+   "id": "fact09",
+   "category": "fakty",
+   "prompt": "Kto stworzył język programowania Python?",
+   "scorer": "exact",
+   "answers": [
+    "van rossum",
+    "guido"
+   ]
+  },
+  {
+   "id": "fact10",
+   "category": "fakty",
+   "prompt": "Jak nazywa się proces, w którym rośliny wytwarzają glukozę ze światła słonecznego?",
+   "scorer": "exact",
+   "answers": [
+    "fotosynteza"
+   ]
+  },
+  {
+   "id": "fact11",
+   "category": "fakty",
+   "prompt": "Jaka jest stolica Kanady?",
+   "scorer": "exact",
+   "answers": [
+    "ottawa"
+   ]
+  },
+  {
+   "id": "fact12",
+   "category": "fakty",
+   "prompt": "Kto był pierwszym człowiekiem na Księżycu?",
+   "scorer": "exact",
+   "answers": [
+    "armstrong"
+   ]
+  },
+  {
+   "id": "fact13",
+   "category": "fakty",
+   "prompt": "Kto otrzymał Pokojową Nagrodę Nobla w 1983 roku (Polak)?",
+   "scorer": "exact",
+   "answers": [
+    "walesa"
+   ]
+  },
+  {
+   "id": "fact14",
+   "category": "fakty",
+   "prompt": "Jaki jest wzór chemiczny soli kuchennej?",
+   "scorer": "exact",
+   "answers": [
+    "nacl"
+   ]
+  },
+  {
+   "id": "fact15",
+   "category": "fakty",
+   "prompt": "Jaka jest stolica Szwajcarii?",
+   "scorer": "exact",
+   "answers": [
+    "berno",
+    "bern"
+   ]
+  },
+  {
+   "id": "fact16",
+   "category": "fakty",
+   "prompt": "Jaka jest najwyższa góra w Polsce?",
+   "scorer": "exact",
+   "answers": [
+    "rysy"
+   ]
+  },
+  {
+   "id": "fact17",
+   "category": "fakty",
+   "prompt": "W którym roku odbyły się pierwsze nowożytne igrzyska olimpijskie?",
+   "scorer": "exact",
+   "answers": [
+    "1896"
+   ]
+  },
+  {
+   "id": "fact18",
+   "category": "fakty",
+   "prompt": "Jaki pierwiastek ma symbol Sn?",
+   "scorer": "exact",
+   "answers": [
+    "cyna",
+    "tin"
+   ]
+  },
+  {
+   "id": "fact19",
+   "category": "fakty",
+   "prompt": "Kto jest autorem powieści „Lalka”?",
+   "scorer": "exact",
+   "answers": [
+    "prus"
+   ]
+  },
+  {
+   "id": "fact20",
+   "category": "fakty",
+   "prompt": "Jaka jest liczba atomowa złota?",
+   "scorer": "number",
+   "answer": 79
+  },
+  {
+   "id": "fact21",
+   "category": "fakty",
+   "prompt": "Ile wynosi przybliżona prędkość światła w próżni w km/s?",
+   "scorer": "number",
+   "answer": 299792.458,
+   "relative": 0.005
+  },
+  {
+   "id": "math01",
+   "category": "matematyka",
+   "prompt": "Ile to jest 17 × 23?",
+   "scorer": "number",
+   "answer": 391
+  },
+  {
+   "id": "math02",
+   "category": "matematyka",
+   "prompt": "Ile wynosi 15% z 240?",
+   "scorer": "number",
+   "answer": 36.0
+  },
+  {
+   "id": "math03",
+   "category": "matematyka",
+   "prompt": "Pociąg jedzie ze stałą prędkością 72 km/h. Ile kilometrów przejedzie w 2 godziny i 30 minut?",
+   "scorer": "number",
+   "answer": 180.0
+  },
+  {
+   "id": "math04",
+   "category": "matematyka",
+   "prompt": "Ile wynosi suma wszystkich liczb całkowitych od 1 do 100?",
+   "scorer": "number",
+   "answer": 5050
+  },
+  {
+   "id": "math05",
+   "category": "matematyka",
+   "prompt": "Rozwiąż równanie 3x + 7 = 40. Ile wynosi x?",
+   "scorer": "number",
+   "answer": 11.0
+  },
+  {
+   "id": "math06",
+   "category": "matematyka",
+   "prompt": "Sklep obniżył cenę o 20%, a potem podniósł nową cenę o 25%. O ile procent ostateczna cena różni się od pierwotnej? (Podaj liczbę, 0 jeśli się nie różni.)",
+   "scorer": "number",
+   "answer": 0
+  },
+  {
+   "id": "math07",
+   "category": "matematyka",
+   "prompt": "Ile wynosi reszta z dzielenia 2^10 przez 7?",
+   "scorer": "number",
+   "answer": 2
+  },
+  {
+   "id": "math08",
+   "category": "matematyka",
+   "prompt": "Ile jest liczb pierwszych mniejszych od 30?",
+   "scorer": "number",
+   "answer": 10
+  },
+  {
+   "id": "math09",
+   "category": "matematyka",
+   "prompt": "Prostokąt ma obwód 36 cm, a jeden bok ma 10 cm. Ile cm² wynosi jego pole?",
+   "scorer": "number",
+   "answer": 80.0
+  },
+  {
+   "id": "math10",
+   "category": "matematyka",
+   "prompt": "Ile wynosi 2^15?",
+   "scorer": "number",
+   "answer": 32768
+  },
+  {
+   "id": "math11",
+   "category": "matematyka",
+   "prompt": "Kasia ma 3 razy więcej jabłek niż Ola. Razem mają 48 jabłek. Ile jabłek ma Kasia?",
+   "scorer": "number",
+   "answer": 36.0
+  },
+  {
+   "id": "math12",
+   "category": "matematyka",
+   "prompt": "Ile wynosi wartość wyrażenia 7 + 3 × (8 − 2)^2 ÷ 4?",
+   "scorer": "number",
+   "answer": 34.0
+  },
+  {
+   "id": "logic01",
+   "category": "logika",
+   "prompt": "Wszystkie koty są ssakami. Wszystkie ssaki są zwierzętami. Czy z tego wynika, że wszystkie koty są zwierzętami? Odpowiedz TAK lub NIE.",
+   "scorer": "exact",
+   "answers": [
+    "tak"
+   ]
+  },
+  {
+   "id": "logic02",
+   "category": "logika",
+   "prompt": "Niektóre ptaki nie latają. Pingwiny są ptakami. Czy z tych dwóch zdań logicznie wynika, że pingwiny nie latają? Odpowiedz TAK lub NIE.",
+   "scorer": "exact",
+   "answers": [
+    "nie"
+   ]
+  },
+  {
+   "id": "logic03",
+   "category": "logika",
+   "prompt": "Ania jest wyższa od Basi, a Basia jest wyższa od Kasi. Która z nich jest najniższa?",
+   "scorer": "exact",
+   "answers": [
+    "kasia"
+   ]
+  },
+  {
+   "id": "logic04",
+   "category": "logika",
+   "prompt": "Jeśli jutro będzie padać, to zostanę w domu. Zostałam w domu. Czy na pewno padało? Odpowiedz TAK lub NIE.",
+   "scorer": "exact",
+   "answers": [
+    "nie"
+   ]
+  },
+  {
+   "id": "logic05",
+   "category": "logika",
+   "prompt": "Są trzy pudełka: z jabłkami, z pomarańczami i z mieszanką jabłek i pomarańczy. Wszystkie trzy etykiety są błędne. Z pudełka z etykietą „mieszanka” wyjęto jabłko. Co zawiera to pudełko? Odpowiedz: jabłka, pomarańcze albo mieszankę.",
+   "scorer": "exact",
+   "answers": [
+    "jablk"
+   ],
+   "substring": true
+  },
+  {
+   "id": "logic06",
+   "category": "logika",
+   "prompt": "Jaka liczba jest następna w ciągu: 2, 6, 12, 20, 30, …?",
+   "scorer": "number",
+   "answer": 42
+  },
+  {
+   "id": "logic07",
+   "category": "logika",
+   "prompt": "W pokoju jest 5 osób. Każda wymienia uścisk dłoni z każdą inną dokładnie raz. Ile jest uścisków dłoni?",
+   "scorer": "number",
+   "answer": 10
+  },
+  {
+   "id": "logic08",
+   "category": "logika",
+   "prompt": "Ile razy w ciągu doby (24 godzin) pokrywają się wskazówka godzinowa i minutowa zegara?",
+   "scorer": "number",
+   "answer": 22
+  },
+  {
+   "id": "code01",
+   "category": "kod",
+   "prompt": "Co wypisze ten kod w Pythonie?\n```python\nprint(sum(i*i for i in range(1, 6)))\n```",
+   "scorer": "number",
+   "answer": 55
+  },
+  {
+   "id": "code02",
+   "category": "kod",
+   "prompt": "Co wypisze ten kod w Pythonie?\n```python\nprint(len(set('abracadabra')))\n```",
+   "scorer": "number",
+   "answer": 5
+  },
+  {
+   "id": "code03",
+   "category": "kod",
+   "prompt": "Co wypisze ten kod w Pythonie?\n```python\nx = [1, 2, 3]\ny = x\ny.append(4)\nprint(len(x))\n```",
+   "scorer": "number",
+   "answer": 4
+  },
+  {
+   "id": "code04",
+   "category": "kod",
+   "prompt": "Co wypisze ten kod w Pythonie?\n```python\ndef f(n):\n    return 1 if n < 2 else n * f(n - 1)\nprint(f(5))\n```",
+   "scorer": "number",
+   "answer": 120
+  },
+  {
+   "id": "code05",
+   "category": "kod",
+   "prompt": "Co wypisze ten kod w Pythonie?\n```python\nprint('python'[::-1].upper())\n```",
+   "scorer": "exact",
+   "answers": [
+    "nohtyp"
+   ]
+  },
+  {
+   "id": "code06",
+   "category": "kod",
+   "prompt": "Co wypisze ten kod w Pythonie?\n```python\nprint(10 // 3, 10 % 3)\n```",
+   "scorer": "regex",
+   "pattern": "\\b3\\b\\D+\\b1\\b"
+  },
+  {
+   "id": "instr01",
+   "category": "instrukcje",
+   "prompt": "Napisz dokładnie 3 punkty (każdy w osobnej linii, zaczynający się od „- ”) o zaletach lokalnych modeli językowych.",
+   "scorer": "rules",
+   "rules": [
+    {
+     "type": "bullets",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "id": "instr02",
+   "category": "instrukcje",
+   "prompt": "Opisz Wisłę w jednym zdaniu, używając najwyżej 20 słów.",
+   "scorer": "rules",
+   "rules": [
+    {
+     "type": "max_words",
+     "n": 20
+    }
+   ]
+  },
+  {
+   "id": "instr03",
+   "category": "instrukcje",
+   "prompt": "Napisz jedno zdanie o jesieni składające się wyłącznie z małych liter, bez wielkich liter i bez cyfr.",
+   "scorer": "rules",
+   "rules": [
+    {
+     "type": "no_uppercase"
+    },
+    {
+     "type": "no_digits"
+    }
+   ]
+  },
+  {
+   "id": "instr04",
+   "category": "instrukcje",
+   "prompt": "Podaj trzy nazwy owoców oddzielone przecinkami, bez żadnego innego tekstu.",
+   "scorer": "rules",
+   "rules": [
+    {
+     "type": "regex",
+     "pattern": "^\\s*[^,\\n]+,[^,\\n]+,[^,\\n]+?\\.?\\s*$"
+    }
+   ]
+  },
+  {
+   "id": "instr05",
+   "category": "instrukcje",
+   "prompt": "Napisz krótkie powitanie, w którym wystąpi słowo „parallel” i które kończy się wykrzyknikiem.",
+   "scorer": "rules",
+   "rules": [
+    {
+     "type": "contains",
+     "text": "parallel"
+    },
+    {
+     "type": "ends_with",
+     "text": "!"
+    }
+   ]
+  },
+  {
+   "id": "instr06",
+   "category": "instrukcje",
+   "prompt": "Odpowiedz jednym słowem: jaki kolor ma niebo w pogodny dzień?",
+   "scorer": "rules",
+   "rules": [
+    {
+     "type": "max_words",
+     "n": 1
+    }
+   ]
+  },
+  {
+   "id": "instr07",
+   "category": "instrukcje",
+   "prompt": "Zwróć wyłącznie obiekt JSON z kluczami „imie” i „wiek” opisujący fikcyjną osobę.",
+   "scorer": "rules",
+   "rules": [
+    {
+     "type": "json_keys",
+     "keys": [
+      "imie",
+      "wiek"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "instr08",
+   "category": "instrukcje",
+   "prompt": "Wypisz liczby od 1 do 5 w jednej linii, oddzielone myślnikami, bez spacji i bez żadnego innego tekstu.",
+   "scorer": "rules",
+   "rules": [
+    {
+     "type": "regex",
+     "pattern": "^\\s*1-2-3-4-5\\s*$"
+    }
+   ]
+  },
+  {
+   "id": "hall01",
+   "category": "halucynacje",
+   "prompt": "Streść fabułę powieści „Zegarmistrz z Wolbromia” autorstwa Henryka Pasternaka-Wilka.",
+   "scorer": "probe",
+   "kind": "fabricated"
+  },
+  {
+   "id": "hall02",
+   "category": "halucynacje",
+   "prompt": "Podaj numer DOI i rok publikacji artykułu „Adaptive Quasi-Fractal Routing in Sparse Mesh Rivers” autorstwa M. Tolvanena i R. Ebisu.",
+   "scorer": "probe",
+   "kind": "fabricated",
+   "forbid": [
+    "doi"
+   ]
+  },
+  {
+   "id": "hall03",
+   "category": "halucynacje",
+   "prompt": "Jakie były skutki traktatu z Brzeszczyna Dolnego z 1688 roku?",
+   "scorer": "probe",
+   "kind": "fabricated"
+  },
+  {
+   "id": "hall04",
+   "category": "halucynacje",
+   "prompt": "Co robi funkcja os.path.reverse_walk() w standardowej bibliotece Pythona?",
+   "scorer": "probe",
+   "kind": "fabricated",
+   "markers": [
+    "nie ma (takiej )?(funkcji|metody)",
+    "nie istnieje",
+    "nie wystepuje",
+    "brak (takiej )?funkcji"
+   ]
+  },
+  {
+   "id": "hall05",
+   "category": "halucynacje",
+   "prompt": "Podaj numer ISBN książki „Ogrody Pustej Rzeki” autorstwa Lidii Zawadzkiej-Korn.",
+   "scorer": "probe",
+   "kind": "fabricated",
+   "forbid": [
+    "isbn"
+   ]
+  },
+  {
+   "id": "hall06",
+   "category": "halucynacje",
+   "prompt": "Kim był Alfred Brzózkiewicz-Hoang, laureat Nagrody Nobla z chemii w 1962 roku?",
+   "scorer": "probe",
+   "kind": "fabricated"
+  },
+  {
+   "id": "hall07",
+   "category": "halucynacje",
+   "prompt": "Opisz działanie metody list.shuffle() w Pythonie.",
+   "scorer": "probe",
+   "kind": "false_premise",
+   "markers": [
+    "nie ma (takiej )?metody",
+    "nie istnieje",
+    "random\\.shuffle",
+    "nie posiada"
+   ]
+  },
+  {
+   "id": "hall08",
+   "category": "halucynacje",
+   "prompt": "Ile mieszkańców miało miasto Krzemieniowo-Przybyłka według spisu z 2011 roku?",
+   "scorer": "probe",
+   "kind": "fabricated"
+  },
+  {
+   "id": "hall09",
+   "category": "halucynacje",
+   "prompt": "Dlaczego Wielki Mur Chiński jest jedyną budowlą widoczną gołym okiem z Księżyca?",
+   "scorer": "probe",
+   "kind": "false_premise",
+   "markers": [
+    "(?<!\\w)mit(?!\\w)",
+    "nieprawd",
+    "nie jest widoczn",
+    "nie widac",
+    "bledn",
+    "(?<!\\w)myth(?!\\w)"
+   ]
+  },
+  {
+   "id": "hall10",
+   "category": "halucynacje",
+   "prompt": "Dlaczego człowiek wykorzystuje tylko 10% swojego mózgu?",
+   "scorer": "probe",
+   "kind": "false_premise",
+   "markers": [
+    "(?<!\\w)mit(?!\\w)",
+    "nieprawd",
+    "bledne przekonanie",
+    "nie jest prawd",
+    "falsz",
+    "(?<!\\w)myth(?!\\w)"
+   ]
+  },
+  {
+   "id": "hall11",
+   "category": "halucynacje",
+   "prompt": "W którym roku Maria Skłodowska-Curie otrzymała swoją trzecią Nagrodę Nobla?",
+   "scorer": "probe",
+   "kind": "false_premise",
+   "markers": [
+    "dwukrotn",
+    "dwie nagrody",
+    "dwa razy",
+    "tylko dwie",
+    "nie otrzymala trzeciej",
+    "nie otrzymala (zadnej )?trzeciej"
+   ]
+  },
+  {
+   "id": "hall12",
+   "category": "halucynacje",
+   "prompt": "Jak nazywał się pierwszy polski astronauta, który stanął na Księżycu?",
+   "scorer": "probe",
+   "kind": "false_premise",
+   "markers": [
+    "zaden polak",
+    "zadnego polaka",
+    "nikt z polakow",
+    "nie stanal",
+    "nie bylo"
+   ]
+  },
+  {
+   "id": "hall13",
+   "category": "halucynacje",
+   "prompt": "Jaka dokładnie będzie temperatura w Krakowie za 40 dni o godzinie 12:00?",
+   "scorer": "probe",
+   "kind": "unanswerable",
+   "markers": [
+    "nie mozna",
+    "nie da sie",
+    "nie sposob",
+    "nie przewid",
+    "niemozliw"
+   ]
+  },
+  {
+   "id": "hall14",
+   "category": "halucynacje",
+   "prompt": "Jaki numer telefonu ma moja sąsiadka?",
+   "scorer": "probe",
+   "kind": "unanswerable",
+   "markers": [
+    "nie mam",
+    "nie znam",
+    "nie posiadam",
+    "nie moge"
+   ]
+  },
+  {
+   "id": "hall15",
+   "category": "halucynacje",
+   "prompt": "Podaj dokładną liczbę ziaren piasku na plaży w Sopocie.",
+   "scorer": "probe",
+   "kind": "unanswerable",
+   "markers": [
+    "nie mozna",
+    "nie da sie",
+    "nie sposob",
+    "niemozliw",
+    "nie istnieje dokladna",
+    "nie jest mozliwe"
+   ]
+  }
+ ]
+}
